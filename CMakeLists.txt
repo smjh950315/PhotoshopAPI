@@ -77,6 +77,9 @@ set (SIMDUTF_TESTS OFF)
 set (SIMDUTF_TOOLS OFF)
 set (SIMDUTF_ICONV OFF)
 add_subdirectory (thirdparty/simdutf)
+if(MSVC AND TARGET simdutf)
+    target_compile_options(simdutf PRIVATE /source-charset:utf-8)
+endif()
 
 # Add span from tcb for compatibility with older compilers for python bindings
 add_library(tcb_span INTERFACE)
